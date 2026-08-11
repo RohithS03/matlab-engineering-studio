@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MATLAB Engineering Mathematics & Simulation Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex">
+
+  <!-- Sidebar Navigation -->
+  <aside className="w-64 bg-slate-900/90 border-r border-slate-800 flex flex-col justify-between h-screen sticky top-0 z-20">
+    <div className="p-6 border-b border-slate-800 flex items-center gap-3">
+      <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-slate-950 font-mono font-bold text-lg shadow-lg shadow-amber-500/20">
+        M
+      </div>
+      <div>
+        <h1 className="font-bold text-slate-100 text-sm leading-tight">MATLAB Studio</h1>
+        <span className="text-[11px] text-amber-400 font-medium">Engineering Simulation</span>
+      </div>
+    </div>
+
+    <!-- Nav list -->
+    <nav className="p-4 space-y-1 overflow-y-auto max-h-[calc(100vh-140px)] text-xs">
+      <button onclick="switchTab('dashboard')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all bg-amber-500 text-slate-950 flex items-center gap-2">
+        <span>Dashboard</span>
+      </button>
+      <button onclick="switchTab('complex')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Mathematical Analysis</span>
+      </button>
+      <button onclick="switchTab('transforms')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Transform Analysis</span>
+      </button>
+      <button onclick="switchTab('ode')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Numerical ODE (RK4)</span>
+      </button>
+      <button onclick="switchTab('heat')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>PDE 1D Heat Equation</span>
+      </button>
+      <button onclick="switchTab('wave')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>PDE 1D Wave Equation</span>
+      </button>
+      <button onclick="switchTab('stats')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Statistical Analysis</span>
+      </button>
+      <button onclick="switchTab('reliability')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Reliability & MTTF</span>
+      </button>
+      <button onclick="switchTab('markov')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Markov Chains</span>
+      </button>
+      <button onclick="switchTab('optimization')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Linear Optimization</span>
+      </button>
+      <button onclick="switchTab('code')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>MATLAB Source Code</span>
+      </button>
+      <button onclick="switchTab('viva')" class="nav-btn w-full text-left px-4 py-2.5 rounded-xl font-semibold transition-all text-slate-400 hover:bg-slate-800 hover:text-slate-200 flex items-center gap-2">
+        <span>Viva Mode Q&A</span>
+      </button>
+    </nav>
+  </aside>
+
+  <!-- Main View Area -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-slate-900/60 border-b border-slate-800 px-8 py-4 flex items-center justify-between sticky top-0 z-10">
+      <div className="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+          MATLAB Computation Engine Active
+        </span>
+      </div>
+      <div class="text-xs text-slate-400 font-mono">
+        R2022b / NumPy Solvers Verified
+      </div>
+    </header>
+
+    <main id="main-content" class="p-8 max-w-7xl mx-auto flex-1 overflow-y-auto space-y-8">
+      <!-- Content populated dynamically by app.js -->
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
